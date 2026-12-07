@@ -2,12 +2,25 @@ import Link from 'next/link';
 import {PACKAGES} from '@/lib/menu.ts';
 import {euro, RULES} from '@/lib/pricing.ts';
 import {Schnellrechner} from '@/components/schnellrechner';
+import {PaketBild, Tafel} from '@/components/illustrationen';
+import {kundeAusLink} from '@/lib/kunde.ts';
 
-export default function Startseite() {
+type Props = {searchParams: Promise<{kunde?: string}>};
+
+export async function generateMetadata({searchParams}: Props) {
+ const kunde = kundeAusLink((await searchParams).kunde);
+ return kunde ? {title: `Demo für ${kunde}`} : {};
+}
+
+export default async function Startseite({searchParams}: Props) {
+ const kunde = kundeAusLink((await searchParams).kunde);
+ // Nur Server-Protokoll (Vercel Logs), kein Cookie, keine IP: zeigt, welcher persönliche Link geöffnet wurde.
+ if (kunde) console.log(`[demo-aufruf] kunde="${kunde}"`);
  return <>
   <section className="held">
    <div className="wrap">
     <div>
+     {kunde && <p className="persoenlich">Persönliche Demo für <b>{kunde}</b>: So könnte Ihre eigene Website mit Online-Bestellung aussehen. Probieren Sie ruhig alles aus, es wird nichts bestellt.</p>}
      <h1>Frisch gekocht, pünktlich geliefert, schön angerichtet.</h1>
      <p className="unter">Catering für Firmenfeiern, Business-Lunch und Familienfeste in Musterstadt. Gerichte wählen, Preis sofort sehen und in zwei Minuten online bestellen.</p>
      <div className="held-aktionen">
@@ -19,6 +32,7 @@ export default function Startseite() {
     <Schnellrechner/>
    </div>
   </section>
+  <div className="tafel-band"><Tafel/></div>
 
   <section className="abschnitt" id="pakete">
    <div className="wrap">
@@ -26,6 +40,7 @@ export default function Startseite() {
     <p>Feste Preise pro Person – Sie wissen vorher genau, was es kostet. Einzelne Gerichte und Getränke können Sie bei der Bestellung dazunehmen.</p>
     <div className="pakete">
      {PACKAGES.map(p => <article key={p.id} className="paket">
+      <PaketBild id={p.id}/>
       <h3>{p.name}</h3>
       <p className="preis">{euro(p.pricePerPersonCents)} <small>pro Person, ab {p.minGuests} Gästen</small></p>
       <p>{p.description}</p>
