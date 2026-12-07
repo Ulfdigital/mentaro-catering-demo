@@ -62,6 +62,21 @@ export default async function Startseite({searchParams}: Props) {
    </div>
   </section>
 
+  <section className="abschnitt betrieb">
+   <div className="wrap">
+    <div>
+     <h2>Und so sieht es für den Betrieb aus</h2>
+     <p>Jede Online-Bestellung landet sofort in der Verwaltung: mit allen Angaben, Status vom Eingang bis zur Lieferung und einer Küchenliste, die für jeden Tag zusammenrechnet, was vorbereitet werden muss. Kunde und Betrieb bekommen automatisch eine E-Mail.</p>
+     <Link className="knopf" href="/verwaltung">Verwaltung ansehen</Link>
+    </div>
+    <ul className="betrieb-liste">
+     <li>Keine Bestellungen mehr per Telefon mitschreiben</li>
+     <li>Preise, Mindestmengen und Liefergebiet prüft die Seite selbst</li>
+     <li>Küchenliste pro Tag auf Knopfdruck, auch zum Ausdrucken</li>
+    </ul>
+   </div>
+  </section>
+
   <section className="abschnitt">
    <div className="wrap">
     <h2>Das sagen unsere Kunden</h2>

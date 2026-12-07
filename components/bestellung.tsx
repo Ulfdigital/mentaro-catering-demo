@@ -3,6 +3,7 @@ import {useMemo, useState} from 'react';
 import Link from 'next/link';
 import {CATEGORIES, MENU, OCCASIONS, PACKAGES} from '@/lib/menu.ts';
 import {calculate, earliestDate, euro, inDeliveryArea, RULES} from '@/lib/pricing.ts';
+import {eigeneBestellungHinzufuegen} from '@/lib/verwaltung.ts';
 
 type Step = 1 | 2 | 3 | 4;
 const STEPS = ['Anlass', 'Gerichte', 'Lieferung & Kontakt'];
@@ -52,18 +53,55 @@ export function Bestellung({initialPackage, initialGuests, initialItem}: {initia
    const r = await fetch('/api/bestellung', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({occasion, date, time, guests, zip, packageId, items, delivery, contact})});
    const json = await r.json().catch(() => ({}));
    if (!r.ok) {setError(String(json.message || 'Die Bestellung konnte nicht gesendet werden. Bitte erneut versuchen.')); return;}
+   eigeneBestellungHinzufuegen({number: json.number, occasion, date, time, guests, zip, packageId, items, delivery, contact, status: 'neu'});
    setResult({number: json.number, totalCents: json.totalCents}); setStep(4); window.scrollTo({top: 0});
   } catch {setError('Keine Verbindung. Bitte Internetverbindung prüfen und erneut senden.');}
   finally {setSending(false);}
  }
 
- if (step === 4 && result) return <div className="bestaetigung">
-  <h1>Vielen Dank für Ihre Bestellung!</h1>
-  <p className="nummer">Bestellnummer {result.number}</p>
-  <p>Wir haben Ihre Bestellung über <b>{euro(result.totalCents)}</b> für <b>{guests} Gäste</b> am <b>{new Date(date).toLocaleDateString('de-DE')} um {time} Uhr</b> erhalten. Eine Bestätigung geht an {contact.email}.</p>
-  <p className="probleme" style={{color: 'var(--tinte)', background: 'var(--leinen)'}}>Dies ist eine <b>Demo</b>: Die Bestellung wurde nicht ausgeführt, nicht gespeichert und es wurde keine E-Mail verschickt. In der echten Version erhalten Kunde und Betrieb jetzt automatisch eine E-Mail, und die Bestellung erscheint in der Verwaltung.</p>
-  <p><Link className="knopf" href="/">Zur Startseite</Link></p>
- </div>;
+ if (step === 4 && result) {
+  const wann = `${new Date(date).toLocaleDateString('de-DE')} um ${time} Uhr`;
+  const positionen = calc.lines.map(l => `${l.label} (${l.detail})`).join('\n');
+  return <div className="bestaetigung">
+   <h1>Vielen Dank für Ihre Bestellung!</h1>
+   <p className="nummer">Bestellnummer {result.number}</p>
+   <p>Wir haben Ihre Bestellung über <b>{euro(result.totalCents)}</b> für <b>{guests} Gäste</b> am <b>{wann}</b> erhalten.</p>
+   <p className="probleme" style={{color: 'var(--tinte)', background: 'var(--leinen)'}}>Dies ist eine <b>Demo</b>: Es wurde nichts bestellt, nichts gespeichert und keine E-Mail verschickt. So sähen die automatischen E-Mails in der echten Version aus:</p>
+   <div className="mails">
+    <article className="mail">
+     <p className="mail-kopf"><span>An: {contact.email}</span><b>Ihre Bestellung {result.number} bei Max Mustermann Catering</b></p>
+     <pre>{`Guten Tag ${contact.name},
+
+vielen Dank für Ihre Bestellung! Wir haben sie erhalten und melden uns innerhalb von 24 Stunden mit der verbindlichen Bestätigung.
+
+Termin: ${wann}
+Gäste: ${guests}
+${delivery === 'lieferung' ? `Lieferung an: ${contact.street}, ${zip} ${contact.city}` : 'Abholung: Musterstraße 1, 12345 Musterstadt'}
+
+${positionen}${calc.deliveryCents ? `\nLieferung und Aufbau (${euro(calc.deliveryCents)})` : ''}
+Gesamt: ${euro(result.totalCents)} inkl. MwSt.
+
+Änderungen sind bis 48 Stunden vor dem Termin kostenlos möglich.
+
+Herzliche Grüße
+Ihr Team von Max Mustermann Catering`}</pre>
+    </article>
+    <article className="mail">
+     <p className="mail-kopf"><span>An: den Betrieb</span><b>Neue Bestellung {result.number}: {guests} Gäste am {wann}</b></p>
+     <pre>{`Neue Online-Bestellung
+
+Kunde: ${contact.name}${contact.company ? ` (${contact.company})` : ''}
+Telefon: ${contact.phone}
+Anlass: ${occasion}
+Termin: ${wann}, ${delivery === 'lieferung' ? `Lieferung nach PLZ ${zip}` : 'Abholung'}
+Summe: ${euro(result.totalCents)}
+${contact.notes ? `\nHinweis des Kunden: ${contact.notes}\n` : ''}
+Bestellung ansehen und bestätigen: in der Verwaltung`}</pre>
+    </article>
+   </div>
+   <p className="held-aktionen"><Link className="knopf" href="/verwaltung">So sieht der Betrieb die Bestellung</Link><Link className="knopf leise" href="/">Zur Startseite</Link></p>
+  </div>;
+ }
 
  const slip = <div className="zettel" aria-live="polite">
   <h2>Ihr Bestellzettel</h2>

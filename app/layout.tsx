@@ -35,7 +35,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
    <footer className="fuss">
     <div className="wrap">
      <div><p><b>Max Mustermann Catering</b> (Demo)</p><p>Musterstraße 1, 12345 Musterstadt</p><p>Telefon 01234 567890 · Beispielangaben</p></div>
-     <div><p>Diese Demo wurde erstellt von <b>Ulf Digital</b>.</p><p>Sie möchten so eine Seite für Ihren Betrieb? Sprechen Sie mich an.</p><p><Link href="/impressum">Impressum</Link> · <Link href="/datenschutz">Datenschutz</Link></p></div>
+     <div><p>Diese Demo wurde erstellt von <b>Ulf Digital</b>.</p><p>Sie möchten so eine Seite für Ihren Betrieb? Sprechen Sie mich an.</p><p><Link href="/verwaltung">Verwaltung für den Betrieb</Link></p><p><Link href="/impressum">Impressum</Link> · <Link href="/datenschutz">Datenschutz</Link></p></div>
     </div>
    </footer>
   </body>

@@ -153,7 +153,64 @@ input:focus, select:focus, textarea:focus {border-color: var(--kraut);}
 .fuss .wrap {display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;}
 .fuss p {margin: 0 0 .4rem;}
 
+.betrieb {background: var(--salbei); color: var(--weiss);}
+.betrieb h2 {color: var(--weiss);}
+.betrieb .wrap {display: grid; grid-template-columns: 1.2fr .8fr; gap: 2.5rem; align-items: center;}
+.betrieb .knopf {background: var(--zitrone); color: var(--salbei);}
+.betrieb-liste {margin: 0; padding: 0; list-style: none; display: grid; gap: .9rem;}
+.betrieb-liste li {padding-left: 2rem; position: relative; font-size: 1.08rem;}
+.betrieb-liste li::before {content: '✓'; position: absolute; left: 0; top: -.05rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--zitrone); color: var(--salbei); display: grid; place-items: center; font-weight: 700; font-size: .9rem;}
+
+/* E-Mail-Vorschau */
+.mails {display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.5rem 0; text-align: left;}
+.mail {border: 1px solid var(--linie); border-radius: var(--radius-klein); background: var(--weiss); overflow: hidden;}
+.mail-kopf {margin: 0; padding: .8rem 1rem; background: var(--leinen); border-bottom: 1px solid var(--linie); display: grid; gap: .2rem;}
+.mail-kopf span {font-size: .85rem; color: var(--grau);}
+.mail pre {margin: 0; padding: 1rem; white-space: pre-wrap; font: .95rem/1.55 var(--font-body); color: var(--tinte);}
+
+/* Verwaltung */
+.verwaltung-hinweis {color: var(--grau); max-width: 70ch;}
+.kennzahlen {display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.5rem 0;}
+.kennzahlen div {background: var(--leinen); border-radius: var(--radius-klein); padding: .9rem 1rem; display: grid; gap: .2rem;}
+.kennzahlen span {font-size: .9rem; color: var(--grau);}
+.kennzahlen b {font: 700 1.6rem var(--font-head); color: var(--salbei);}
+.reiter {display: flex; gap: .4rem; border-bottom: 2px solid var(--linie); margin-bottom: 1rem;}
+.reiter button {background: none; border: 0; padding: .7rem 1rem; font: 600 1rem var(--font-body); color: var(--grau); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px;}
+.reiter button[aria-selected="true"] {color: var(--salbei); border-bottom-color: var(--kraut);}
+.auftraege {list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem;}
+.auftraege > li {border: 1px solid var(--linie); border-radius: var(--radius-klein); background: var(--weiss);}
+.auftraege > li.eigene {border: 2px solid var(--zitrone);}
+.auftrag-zeile {width: 100%; display: grid; grid-template-columns: 9rem 1fr auto 9rem; gap: 1rem; align-items: center; text-align: left; background: none; border: 0; padding: .9rem 1rem; font: inherit; color: inherit; cursor: pointer;}
+.auftrag-zeile .wer b {display: block;}
+.auftrag-zeile .betrag {font-weight: 700;}
+.ihre {display: inline-block; margin-left: .5rem; font-style: normal; font-size: .8rem; background: var(--zitrone); padding: .05rem .5rem; border-radius: 99px;}
+.status {justify-self: end; font-size: .85rem; font-weight: 700; padding: .2rem .7rem; border-radius: 99px; background: var(--leinen);}
+.s-neu {background: var(--zitrone); color: var(--salbei);}
+.s-bestaetigt {background: var(--kraut-hell); color: var(--salbei);}
+.s-vorbereitung {background: #f3dcc3; color: #6b3d10;}
+.s-geliefert {background: var(--leinen); color: var(--grau);}
+.s-storniert {background: #f4d9d4; color: var(--fehler); text-decoration: line-through;}
+.auftrag-detail {display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; padding: 0 1rem 1.2rem; border-top: 1px solid var(--linie); padding-top: 1rem;}
+.auftrag-detail h3 {font-size: 1.05rem; margin: 0 0 .5rem;}
+.auftrag-detail table {width: 100%; border-collapse: collapse;}
+.auftrag-detail td {padding: .35rem 0; border-bottom: 1px dashed var(--linie); vertical-align: top;}
+.auftrag-detail td:last-child {text-align: right; white-space: nowrap;}
+.auftrag-detail td small {display: block; color: var(--grau);}
+.auftrag-detail .summe td {font-weight: 700; border-bottom: 0;}
+.notiz {background: var(--leinen); padding: .6rem .8rem; border-radius: var(--radius-klein);}
+.aktionen {display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem;}
+.kueche-kopf {display: flex; gap: 1rem; align-items: end; justify-content: space-between; flex-wrap: wrap;}
+.kueche-tabelle {width: 100%; max-width: 640px; border-collapse: collapse; margin-top: 1rem;}
+.kueche-tabelle th {text-align: left; border-bottom: 2px solid var(--salbei); padding: .5rem 0;}
+.kueche-tabelle td {padding: .55rem 0; border-bottom: 1px solid var(--linie);}
+.kueche-tabelle td:last-child, .kueche-tabelle th:last-child {text-align: right;}
+@media print {.demo-band, .kopf, .fuss, .reiter, .kennzahlen, .kueche-kopf button, .verwaltung-hinweis {display: none !important;}}
+
 @media (max-width: 900px) {
+ .betrieb .wrap, .mails, .auftrag-detail {grid-template-columns: 1fr;}
+ .kennzahlen {grid-template-columns: 1fr 1fr;}
+ .auftrag-zeile {grid-template-columns: 1fr auto; }
+ .auftrag-zeile .wer {grid-column: 1 / -1; order: -1;}
  .held .wrap, .bestell-raster {grid-template-columns: 1fr;}
  .pakete, .ablauf, .stimmen {grid-template-columns: 1fr;}
  .bestell-raster aside {position: static;}
